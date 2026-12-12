@@ -2,17 +2,83 @@
 
 ![Binder icon](docs/branding/binder-icon.png)
 
-**Your files, together.** Binder is an independent, open-source Android file viewer,
-maintained by [shashwat42](https://github.com/shashwat42) and based on
+**Your files, together—across devices.**
+
+Binder is an independent, open-source document viewer maintained by
+[shashwat42](https://github.com/shashwat42), built on
 [Gander](https://github.com/mokshablr/gander) by Arjun Maniyani and contributors.
-It opens documents locally, without internet access, ads, analytics, or broad storage permissions.
+
+Building on Gander's lightweight, offline viewing experience, Binder aims to bring
+familiar document access to Android and browsers, with optional Google Drive integration
+for moving files between devices.
+
+## A shared foundation, a new direction
+
+Binder branches from Gander's account-free foundation to explore optional connected
+features and cross-platform access.
+
+The goal is to let users view documents locally without signing in, while offering
+the choice to connect their own Google Drive account when they want to upload,
+retrieve, or access files on another device.
+
+This direction gives Binder an independent roadmap while retaining its roots in Gander,
+preserving attribution, and sharing reusable improvements upstream where practical.
+
+## Project goals
+
+### View documents across Android and browsers
+
+Build a consistent viewing experience across the Android app and a browser extension,
+sharing rendering components wherever practical. The planned browser experience would
+let users select or drag in local documents, including Word and Excel files, and view
+them directly in the browser with processing performed locally.
+
+### Make cross-device access optional and straightforward
+
+Introduce an optional Google Drive connection so users can:
+
+- Upload a local file from Binder to their own Drive.
+- Open or download selected Drive files on another device.
+- Keep downloaded copies available for offline viewing.
+- See transfer progress and confirm replacements before overwriting files.
+
+Start with explicit upload and download actions. Automatic synchronization is a later
+consideration, requiring conflict handling, retries, and clear control over local and
+remote copies.
+
+### Keep local viewing independent of cloud services
+
+Local viewing should remain usable without an account or an internet connection.
+Cloud access should be an optional feature users deliberately enable, with narrowly
+scoped access to selected files wherever possible and clear explanations of when
+files leave the device.
+
+### Preserve a lightweight, reliable application
+
+Reuse existing components, avoid unnecessary dependencies, improve accessibility and
+usability, and test rendering compatibility across supported formats and platforms.
+
+## Current status and roadmap
+
+| Area | Status |
+| --- | --- |
+| Android document viewer | Implemented, based on Gander's existing viewers |
+| Independent Binder branding and application identity | Implemented |
+| Binder 1.0.0 | Release preparation |
+| Browser extension | Planned |
+| Optional Google Drive upload/download | Planned |
+| Automatic cross-device synchronization | Future consideration |
+| Document editing and live collaboration | Outside the initial scope |
+
+Planned features are project goals, not current capabilities. Their implementation
+requires separate design, testing, and review.
 
 Binder 1.0.0 is prepared as the first independent release (Android version code 48).
 Historical Gander release notes are retained separately below Binder's notes in the changelog.
 There is no Binder Google Play listing configured. See the repository's Releases page for
 published APKs; preparing this source does not publish a release.
 
-## What it opens
+## What the Android app opens
 
 - PDF; Word (`.docx`, `.doc`, `.docm`, `.dotx`); OpenDocument and Rich Text.
 - Excel and OpenDocument spreadsheets, CSV, and PowerPoint OOXML presentations.
@@ -21,6 +87,7 @@ published APKs; preparing this source does not publish a release.
 
 See the in-app File types page for the complete list. Legacy binary `.ppt`, binary
 DXF, and DRM-protected books remain unsupported. Format fidelity and codec support vary.
+The current application focuses on viewing; editing would require additional development.
 
 ## Android compatibility and privacy
 
@@ -29,8 +96,13 @@ PDF 125, Markdown 93, and Word 80. The inherited isolated PDF fallback is availa
 supported Android/WebView combinations; see [architecture](docs/ARCHITECTURE.md).
 
 Files are opened through the system picker, folder grants, Open with, or Share.
-Binder declares no INTERNET or broad storage permission. Bundled document viewers run
-inside a restricted WebView. [Privacy policy](docs/privacy.html).
+The current Android build declares no INTERNET or broad storage permission and has no
+accounts, ads, or analytics. Bundled document viewers run inside a restricted WebView.
+[Privacy policy](docs/privacy.html).
+
+Direct Google Drive integration would require internet access and updated permissions,
+documentation, and privacy disclosures before it ships. Local viewing should remain
+available without connecting an account.
 
 Application ID: `io.github.shashwat42.binder` (debug: `io.github.shashwat42.binder.debug`).
 Binder and Gander install separately; their app data and folder grants are independent.
@@ -65,7 +137,7 @@ verification, first-release steps, and the files to back up.
 ## Development and checks
 
 Branches: `main` for stable releases, `development` for integration,
-`feature/*` for features, and `fix/*` for fixes. This foundation work is on `feature/binder`.
+`feature/*` for features, and `fix/*` for fixes.
 
 ```sh
 ./gradlew testDebugUnitTest ktlintCheck lintDebug
