@@ -9,7 +9,11 @@ It opens documents locally, without internet access, ads, analytics, or broad st
 
 Binder is under development. The existing version numbers and historical release notes
 are inherited from Gander; they do not indicate a published Binder release.
-There is no Binder Google Play listing or published signing fingerprint configured yet.
+There is no Binder Google Play listing or published signing fingerprint configured.
+
+The objective of this project is to have a crossplatform document viewer that is to expand gander's uses
+to other Operating Systems while adding additional functionality like drive uploads and downloads to support
+crossplatform file access without a need of an account other the user's google account.
 
 ## What it opens
 
