@@ -58,21 +58,6 @@ files leave the device.
 Reuse existing components, avoid unnecessary dependencies, improve accessibility and
 usability, and test rendering compatibility across supported formats and platforms.
 
-## Current status and roadmap
-
-| Area | Status |
-| --- | --- |
-| Android document viewer | Implemented, based on Gander's existing viewers |
-| Independent Binder branding and application identity | Implemented |
-| Binder 1.0.0 | Release preparation |
-| Browser extension | Planned |
-| Optional Google Drive upload/download | Planned |
-| Automatic cross-device synchronization | Future consideration |
-| Document editing and live collaboration | Outside the initial scope |
-
-Planned features are project goals, not current capabilities. Their implementation
-requires separate design, testing, and review.
-
 Binder 1.0.0 is prepared as the first independent release (Android version code 48).
 Historical Gander release notes are retained separately below Binder's notes in the changelog.
 There is no Binder Google Play listing configured. See the repository's Releases page for
@@ -150,13 +135,6 @@ GitHub Actions checks pull requests and pushes to `main` and `development`, uplo
 APK, and builds an unsigned release when no key is present. Device tests run nightly,
 on `v*` tags, and manually. Signing and GitHub Release publishing are manual for now.
 
-## Branding and provenance
-
-The logo keeps the original Gander goose, adapted inside a spiral binder.
-The blue-and-white launcher, themed and notification icons, wordmark, and store icon are
-built by `scripts/make-brand-assets.py` from the approved PNG using Pillow, PyGObject/librsvg, and pycairo.
-[Brand assets](docs/branding/README.md). Historical Gander screenshots, promo material, and
-fixture content are retained as upstream reference material, not represented as new Binder captures.
 
 ## License and attribution
 
