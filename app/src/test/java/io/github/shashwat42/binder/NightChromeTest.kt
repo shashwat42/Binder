@@ -152,12 +152,12 @@ class NightChromeTest {
     }
 
     @Test
-    fun withNightModeOffAPdfOpensAsThePhoneHasIt() {
+    fun withDocumentNightModeOffAPdfStillUsesDarkAppChrome() {
         val parts = open("six-pages.pdf").parts()
 
         assertThat(parts.toolbar).isEqualTo(context.color(R.color.binder_surface))
         assertThat(parts.behindTheBars).isEqualTo(context.color(R.color.binder_surface))
-        assertThat(parts.darkStatusIcons).isTrue()
+        assertThat(parts.darkStatusIcons).isFalse()
         assertThat(parts.searchBar).isEqualTo(context.color(R.color.binder_surface))
         assertThat(parts.menu).isEqualTo(context.color(R.color.binder_surface_container))
     }
@@ -356,13 +356,8 @@ class NightChromeTest {
     }
 
     @Test
-    fun withNightModeOffGoToPageIsAsThePhoneHasIt() {
-        val light = Seen(
-            box = context.color(R.color.binder_surface_container_high),
-            title = context.color(R.color.binder_on_surface),
-            field = textColour(ContextThemeWrapper(context, R.style.Theme_Binder)),
-        )
-        assertThat(open("six-pages.pdf").openGoToPage().seen()).isEqualTo(light)
+    fun withDocumentNightModeOffGoToPageStillUsesDarkAppChrome() {
+        assertThat(open("six-pages.pdf").openGoToPage().seen()).isEqualTo(asDarkPhone())
     }
 
     /**
