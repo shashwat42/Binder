@@ -314,7 +314,7 @@ def test_the_grounds_move_with_the_toggle_and_not_with_the_scheme(viewer, page):
     a page not yet drawn is not a white rectangle.
     """
     night(viewer, page, on=False)
-    assert body_ground(page) == "rgb(72, 68, 61)"
+    assert body_ground(page) == "rgb(34, 34, 38)"
     assert paper_ground(page) == "rgb(255, 255, 255)"
 
     night(viewer, page, on=True)
@@ -430,7 +430,7 @@ def test_a_toggle_during_a_redraw_is_not_left_on_screen(viewer, page, port):
     assert PAPER in colours, \
         f"a page turned over in a mode that was left; saw {list(colours)[:6]}"
     assert PAPER_OVER not in colours
-    assert body_ground(page) == "rgb(72, 68, 61)"
+    assert body_ground(page) == "rgb(34, 34, 38)"
 
 
 # ---------------------------------------------------------------------------

@@ -494,7 +494,7 @@ def test_its_ground_is_pdf_htmls_in_both_schemes_and_black_at_night(page, server
     for scheme in ("light", "dark"):
         page.emulate_media(color_scheme=scheme)
         opened(page, server, [A4] * 3)
-        assert page.evaluate("() => getComputedStyle(document.body).backgroundColor") == "rgb(72, 68, 61)"
+        assert page.evaluate("() => getComputedStyle(document.body).backgroundColor") == "rgb(34, 34, 38)"
     opened(page, server, [A4] * 3, night=1)
     assert page.evaluate("() => getComputedStyle(document.body).backgroundColor") == "rgb(0, 0, 0)"
 
