@@ -146,7 +146,7 @@ pytest tests/viewer
 ```
 
 See [contributing](CONTRIBUTING.md) for test prerequisites, fixture rules, and format additions.
-GitHub Actions checks pull requests and pushes to `main` and `development`, uploads a debug
+GitHub Actions checks pull requests targeting `main`, uploads a debug
 APK, and builds an unsigned release when no key is present. Device tests run nightly,
 on `v*` tags, and manually. Signing and GitHub Release publishing are manual for now.
 

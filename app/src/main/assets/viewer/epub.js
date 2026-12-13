@@ -142,13 +142,13 @@ var vwEpub = (function () {
     "  margin: 0 !important; padding: 0 !important; overflow: hidden !important;",
     "  transform-origin: 0 0 !important; }",
     "@media (prefers-color-scheme: dark) {",
-    "  .vw-flow html, .vw-flow body, .vw-flow body * { color: #E7E2D9 !important; }",
+    "  .vw-flow html, .vw-flow body, .vw-flow body * { color: #EEEEF0 !important; }",
     "  .vw-flow html, .vw-flow body, .vw-flow body *:not(img):not(svg):not(video) {",
     "    background-color: transparent !important; }",
-    "  .vw-flow a, .vw-flow a * { color: #A8CAFF !important; }",
-    "  .vw-flow svg text, .vw-flow svg tspan { fill: #E7E2D9 !important; }",
+    "  .vw-flow a, .vw-flow a * { color: #DEDEE2 !important; }",
+    "  .vw-flow svg text, .vw-flow svg tspan { fill: #EEEEF0 !important; }",
     "  .vw-flow img[data-vw-ground=\"ink\"] { filter: invert(0.9) !important; }",
-    "  .vw-flow img[data-vw-ground=\"paper\"] { background-color: #E7E2D9 !important; }",
+    "  .vw-flow img[data-vw-ground=\"paper\"] { background-color: #EEEEF0 !important; }",
     "}"
   ].join("\n");
 

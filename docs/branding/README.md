@@ -2,19 +2,19 @@
 
 - App name: Binder; maintainer: shashwat42.
 - Application ID and namespace: `io.github.shashwat42.binder`.
-- Colors: blue `#0861BD`, white, pale blue, and a navy goose.
-- Current artwork: `binder-master.png`, approved after assembling the binder back,
-  goose, front cover, and binding as separate PNG components.
+- Colors: blue, white, brown-grey goose details, and dark-grey `#2E2E32` backgrounds.
+- Current artwork: `binder-master.png`, the approved diving goose with two visible
+  feet, three white motion marks, and four connected spiral rings.
 
-The goose peeks above the smaller back cover with the revised longer neck, whose base disappears behind the front,
-and four connected spiral rings bind the covers. All variations keep the same four
-rings and the same proportions. This supersedes the initial three-ring variants and
-the earlier floating-neck design.
+The binder cover is centered in icon canvases; the goose and motion marks extend
+upward. Exports use one uniform scale, preserving the supplied artwork's proportions,
+with additional padding for Android masks. This replaces the earlier peeking-goose
+and floating-neck variants, which remain only as design history.
 
 The color artwork is used directly, not redrawn as vector paths. Android uses padded
 PNG foreground/monochrome resources and a cropped alpha-only notification icon.
-The themed mask preserves the goose, outlines, badge and two lines; Android chooses
-its actual colors from the user's wallpaper. The displayed themed PNG is a preview.
+The themed mask preserves the goose, motion marks, cover outline, rings, badge and two lines; Android chooses
+its actual colors from the user's wallpaper. The displayed themed PNG is a preview; the goose uses a solid silhouette without faint internal lines.
 The original Gander goose attribution and MIT notices remain preserved.
 
 Run `/usr/bin/python3 scripts/make-brand-assets.py` with Pillow, PyGObject/librsvg and

@@ -102,7 +102,7 @@ def update(request):
 
 def test_a_pdf_page_looks_right(viewer, page, update):
     """
-    One image rather than two. pdf.html keeps the same warm ground in either
+    One image rather than two. pdf.html keeps the same neutral dark ground in either
     scheme, so a light and a dark golden of it would be the same file; that
     the ground does not move is asserted in test_theme.py instead.
 

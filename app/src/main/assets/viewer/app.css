@@ -10,10 +10,10 @@
  * pdf.html, pptx.html and imgweb.html paint their own and are still left alone.
  */
 :root {
-  --vw-ground: #ECE8DF;
+  --vw-ground: #E5E5E8;
   --vw-card: #ffffff;
-  --vw-ink: #1E1B15;
-  --vw-accent: #1565C0;
+  --vw-ink: #222226;
+  --vw-accent: #57575C;
   --vw-accent-ink: #ffffff;
   --vw-error-ink: #8c1d18;
   --vw-shadow: rgba(0, 0, 0, 0.15);
@@ -81,7 +81,7 @@ body {
      something such an engine can read, so every token here is preceded by the literal
      it resolves to in the light theme. An engine that understands var() takes the
      second declaration; one that does not drops it and keeps the first. */
-  background: #ECE8DF;
+  background: #E5E5E8;
   background: var(--vw-ground);
 }
 
@@ -132,7 +132,7 @@ body {
   border-radius: calc(10px * var(--vw-zoom));
   background: #ffffff;
   background: var(--vw-card);
-  color: #1E1B15;
+  color: #222226;
   color: var(--vw-ink);
   font-size: 15px;
   font-size: calc(15px * var(--vw-zoom));
@@ -211,7 +211,7 @@ body {
   border-radius: calc(6px * var(--vw-zoom));
   font: inherit;
   font-weight: 500;
-  background: #1565C0;
+  background: #57575C;
   background: var(--vw-accent);
   color: #ffffff;
   color: var(--vw-accent-ink);
@@ -240,11 +240,11 @@ body {
  */
 @media (prefers-color-scheme: dark) {
   :root {
-    --vw-ground: #17130A;
-    --vw-card: #2D2A23;
-    --vw-ink: #E7E2D9;
-    --vw-accent: #A8CAFF;
-    --vw-accent-ink: #003064;
+    --vw-ground: #222226;
+    --vw-card: #2E2E32;
+    --vw-ink: #EEEEF0;
+    --vw-accent: #DEDEE2;
+    --vw-accent-ink: #29292D;
     --vw-error-ink: #F2B8B5;
     --vw-shadow: rgba(0, 0, 0, 0.5);
   }

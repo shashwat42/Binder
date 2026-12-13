@@ -380,9 +380,9 @@ class NightChromeTest {
             assertThat(box.seen()).isEqualTo(dark)
             box.close()
         }
-        // And none of it reached the viewer's own resources, which stay the phone's
+        // Opening dialogs preserves Binder's always-dark activity configuration.
         assertThat(viewer.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK)
-            .isEqualTo(Configuration.UI_MODE_NIGHT_NO)
+            .isEqualTo(Configuration.UI_MODE_NIGHT_YES)
     }
 
     /** A box made and shown in one call, as a question asked over another would be, is dark as well. */

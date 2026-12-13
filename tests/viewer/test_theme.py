@@ -238,7 +238,7 @@ def test_the_system_scheme_does_not_turn_a_pdf_page_over(viewer, page):
 
 
 def test_a_pdf_page_stands_out_against_its_surround(viewer, page):
-    """The whole reason the ground is fixed and warm rather than themed."""
+    """The whole reason the ground is fixed and neutral rather than themed."""
     from helpers import wait_for_pdf
     page.emulate_media(color_scheme="dark")
     viewer("pdf.html", "six-pages.pdf")
