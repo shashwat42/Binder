@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Binder",
+  "version": "1.0.0",
+  "description": "Open local documents in a private, offline workspace.",
+  "author": "shashwat42",
+  "homepage_url": "https://github.com/shashwat42/Binder",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "binder@shashwat42.github.io",
+      "strict_min_version": "154.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "action": {
+    "default_title": "Open Binder",
+    "default_icon": "icons/binder-48.png"
+  },
+  "icons": {
+    "16": "icons/binder-16.png",
+    "32": "icons/binder-32.png",
+    "48": "icons/binder-48.png",
+    "128": "icons/binder-128.png"
+  },
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "permissions": [],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; frame-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'",
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+  },
+  "sandbox": {
+    "pages": []
+  }
+}
