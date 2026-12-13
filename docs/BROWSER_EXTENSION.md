@@ -33,7 +33,7 @@ merged `main`. `origin` is Binder; no `upstream` remote is configured. The exist
 Gander attribution and third-party notices must ship with the extension.
 
 - `extension/`: Firefox manifest, action handler, desktop workspace and file bridge.
-- `scripts/build-extension.py`: reproducibly packages the existing viewers and browser
+- `scripts/build-extension.py`: packages the existing viewers with reproducible inputs and browser
   adapter under ignored `dist/firefox/`, plus an installable development ZIP.
 - `tests/extension/`: packaging, file-boundary, browser workflow and security checks.
 - `docs/BROWSER_EXTENSION.md`: installation, platform limitations and release notes.
@@ -176,3 +176,7 @@ declared lower bound from sandbox compatibility; current installed tests exercis
 References: [sandbox compatibility](https://github.com/mdn/browser-compat-data/blob/main/webextensions/manifest/sandbox.json),
 [extension CSP](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_Security_Policy),
 [temporary installation](https://extensionworkshop.com/documentation/develop/temporary-installation-in-firefox/).
+
+Package reproducibility assumes the same Python/Pillow/zlib toolchain; PNG compression
+bytes can differ across operating systems even when decoded icon pixels are identical.
+Published extension artifacts come from the verified CI build and have explicit checksums.

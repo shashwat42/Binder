@@ -150,7 +150,7 @@ python3 scripts/build-signed-release.py ../Keys/Binder/signing.properties \
 ```
 
 This path checks the unsigned input digest, release identity, non-debug status and no
-requested permissions before alignment/signing. It never uploads the private key. It
+user/platform permissions (only the existing self-granted signature permission) before alignment/signing. It never uploads the private key. It
 needs SDK `aapt2`, `zipalign` and `apksigner`, but does not run Gradle. Both signing paths
 verify the final APK certificate, package and version. Stage the signed APK, unsigned
 Firefox ZIP and a `SHA256SUMS` covering both final filenames. Never attach signing files.

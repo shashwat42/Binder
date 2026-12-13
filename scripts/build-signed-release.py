@@ -62,6 +62,35 @@ def android_tool(name):
     raise SystemExit(f"Install Android SDK build-tools and configure ANDROID_HOME or sdk.dir; missing {name}.")
 
 
+def private_permissions_only(permission_dump, manifest_dump):
+    """Allow only AndroidX's existing self-granted signature permission, never user permissions."""
+    internal = "io.github.shashwat42.binder.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+    requested = set()
+    for line in permission_dump.splitlines():
+        if line.startswith("uses-permission"):
+            match = re.match(r"uses-permission[^:]*: name='([^']+)'", line)
+            if not match:
+                return False
+            requested.add(match[1])
+    if requested - {internal}:
+        return False
+    if not requested:
+        return True
+    declaration = None
+    for line in manifest_dump.splitlines() + ["E: end"]:
+        if "E: " in line:
+            if declaration is not None:
+                body = "\n".join(declaration)
+                name = re.search(r':name\([^)]*\)="([^\"]+)"', body)
+                level = re.search(r":protectionLevel\([^)]*\)=(0x[0-9a-fA-F]+)", body)
+                if name and name[1] == internal and level and int(level[1], 16) == 2:
+                    return True
+            declaration = [] if "E: permission (" in line else None
+        elif declaration is not None:
+            declaration.append(line)
+    return False
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("signing_file", type=Path)
@@ -98,7 +127,8 @@ def main():
         incoming = subprocess.run([aapt, "dump", "badging", str(source)], capture_output=True, text=True, check=True)
         identity = re.search(r"^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", incoming.stdout)
         permissions = subprocess.run([aapt, "dump", "permissions", str(source)], capture_output=True, text=True, check=True)
-        if not identity or identity.groups() != ("io.github.shashwat42.binder", code, version) or "application-debuggable" in incoming.stdout or "uses-permission" in permissions.stdout:
+        manifest = subprocess.run([aapt, "dump", "xmltree", str(source), "--file", "AndroidManifest.xml"], capture_output=True, text=True, check=True)
+        if not identity or identity.groups() != ("io.github.shashwat42.binder", code, version) or "application-debuggable" in incoming.stdout or not private_permissions_only(permissions.stdout, manifest.stdout):
             raise SystemExit("CI APK has unexpected identity, debug status or permissions; refusing to sign it.")
         if subprocess.run([signer, "verify", str(source)], capture_output=True).returncode == 0:
             raise SystemExit("The CI input is already signed; expected an unsigned release APK.")
