@@ -29,8 +29,8 @@ preserving attribution, and sharing reusable improvements upstream where practic
 ### View documents across Android and browsers
 
 Build a consistent viewing experience across the Android app and a browser extension,
-sharing rendering components wherever practical. The planned browser experience would
-let users select or drag in local documents, including Word and Excel files, and view
+sharing rendering components wherever practical. The Firefox extension lets users
+select or drag in local documents, including Word and Excel files, and view
 them directly in the browser with processing performed locally.
 
 ### Make cross-device access optional and straightforward
@@ -58,7 +58,9 @@ files leave the device.
 Reuse existing components, avoid unnecessary dependencies, improve accessibility and
 usability, and test rendering compatibility across supported formats and platforms.
 
-Binder 1.0.0 is prepared as the first independent release (Android version code 48).
+Binder 1.0.0 is the first independent milestone: the Android application (version code 48)
+and Firefox local-file extension. Both are versioned under the shared `v1.0.0` tag.
+Google Drive, Mozilla signing and further features follow in later updates.
 Historical Gander release notes are retained separately below Binder's notes in the changelog.
 There is no Binder Google Play listing configured. See the repository's Releases page for
 published APKs; preparing this source does not publish a release.
@@ -92,7 +94,29 @@ available without connecting an account.
 Application ID: `io.github.shashwat42.binder` (debug: `io.github.shashwat42.binder.debug`).
 Binder and Gander install separately; their app data and folder grants are independent.
 
-## Build
+## Try the Firefox extension
+
+With Python 3 and Pillow installed:
+
+```sh
+python3 scripts/build-extension.py
+```
+
+In Firefox 154 or later, open `about:debugging#/runtime/this-firefox`, choose
+**Load Temporary Add-on**, and select `dist/firefox/manifest.json`. Click Binder in
+the extensions menu to open its workspace. Pick or drop local files; no sign-in or
+website-access permissions are needed. Temporary installation ends when Firefox restarts.
+
+The local extension supports PDF, Word, spreadsheets, PowerPoint, Markdown, text and
+EPUB, with a 64 MB file limit and up to 20 session files. Closing/reloading the workspace
+clears its file list. Google Drive, persistent recents, editing and Android-native
+media/archive surfaces are not part of this first version. The declared minimum Firefox
+target is 154; installed-extension tests currently use Firefox 162.
+
+The unsigned development ZIP is `dist/binder-firefox-1.0.0.zip`. It is not a signed
+store release. See [browser architecture, testing and limitations](docs/BROWSER_EXTENSION.md).
+
+## Build Android
 
 Use JDK 21 and Android SDK platform 36 with the repository's Gradle wrapper.
 
@@ -134,6 +158,7 @@ See [contributing](CONTRIBUTING.md) for test prerequisites, fixture rules, and f
 GitHub Actions checks pull requests targeting `main`, uploads a debug
 APK, and builds an unsigned release when no key is present. Device tests run nightly,
 on `v*` tags, and manually. Signing and GitHub Release publishing are manual for now.
+The Firefox job tests the installed add-on and produces an unsigned development ZIP.
 
 
 ## License and attribution

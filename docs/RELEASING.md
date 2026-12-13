@@ -52,7 +52,7 @@ It never prints passwords or copies the key into the repository.
 
 ## 2. Review, commit, and merge the preparation
 
-The local preparation is on `feature/binder-1.0.0`. Review its diff, release date in
+The combined Android/Firefox preparation is on `feature/browser-extension`. Review its diff, release date in
 `CHANGELOG.md`, version numbers, store changelog `48.txt`, and signing configuration.
 These changes and the approved logo exports must be reviewed, committed and merged
 through a pull request before publishing. Check every listed file before staging.
@@ -64,11 +64,10 @@ git diff --check
 git diff
 git add -A
 git commit -m "Prepare Binder 1.0.0"
-git push -u origin feature/binder-1.0.0
+git push -u origin feature/browser-extension
 ```
 
-Open a pull request from `feature/binder-1.0.0` to `main` on GitHub. Wait for both the
-Android build and viewer jobs to pass, then merge it. Build CI runs on PRs targeting `main`, including updates to an open PR; branch pushes do not start a second run.
+Open a pull request from `feature/browser-extension` to `main` on GitHub. Wait for the Android build, shared-viewer and installed-Firefox jobs to pass, then merge it. Build CI runs on PRs targeting `main`, including updates to an open PR; branch pushes do not start a second run.
 No signing secrets need to be added to GitHub for this manual release process.
 
 ## 3. Configure the local build tools
@@ -123,7 +122,40 @@ Their app data and grants are separate. Gander also remains a separate applicati
 Future Binder releases should additionally be tested as upgrades over the previous
 signed production APK, keeping app data intact.
 
-## 6. Tag the exact tested commit
+## 6. Prepare the Firefox artifact and shared checksums
+
+The Firefox manifest and About screen must both say `1.0.0`. Build with Python and
+Pillow, then run the installed extension and package tests:
+
+```sh
+python3 scripts/build-extension.py
+node tests/extension/test-files.mjs
+python3 -m unittest discover -s tests/extension -v
+```
+
+The release attaches `binder-firefox-1.0.0-unsigned.zip`, a renamed copy of the verified
+`dist/binder-firefox-1.0.0.zip`. Its bytes must match the tested CI package. It is explicitly
+unsigned and uses **Load Temporary Add-on** in Firefox 154+. Do not describe it as a
+permanently installable XPI or a Mozilla store release. Mozilla signing is deferred by
+choice; this limitation must remain visible in the release notes.
+
+For environments without the full local Android build toolchain, CI uploads
+`binder-release-apk-unsigned`. Download it only from the successful run for the reviewed
+release source. Verify the run's source/tree and logged SHA-256, then sign locally:
+
+```sh
+python3 scripts/build-signed-release.py ../Keys/Binder/signing.properties \
+  --unsigned-apk /path/to/Binder-1.0.0-unsigned.apk \
+  --expected-sha256 SHA256_FROM_THE_VERIFIED_CI_LOG
+```
+
+This path checks the unsigned input digest, release identity, non-debug status and no
+requested permissions before alignment/signing. It never uploads the private key. It
+needs SDK `aapt2`, `zipalign` and `apksigner`, but does not run Gradle. Both signing paths
+verify the final APK certificate, package and version. Stage the signed APK, unsigned
+Firefox ZIP and a `SHA256SUMS` covering both final filenames. Never attach signing files.
+
+## 7. Tag the exact tested commit
 
 Return to the repository root, confirm the clean `main` checkout still matches the commit
 you built and tested, then create and push the tag yourself:
@@ -139,33 +171,26 @@ Do not reuse or move an existing tag. Pushing a `v*` tag triggers the repository
 tests workflow. Wait for both device jobs to pass before publishing. If a tag run fails,
 resolve the problem before releasing; do not silently publish an APK from different source.
 
-## 7. Publish on GitHub yourself
+## 8. Publish the shared GitHub release
 
 1. Open [Binder Releases](https://github.com/shashwat42/Binder/releases).
 2. Choose **Draft a new release**.
 3. Select the existing tag **v1.0.0**.
 4. Set the title to **Binder 1.0.0**.
 5. Write the release notes below, or adapt them after reviewing the final changes.
-6. Attach **Binder-1.0.0.apk** and **SHA256SUMS** from the verified build output.
+6. Attach **Binder-1.0.0.apk**, **binder-firefox-1.0.0-unsigned.zip** and the combined **SHA256SUMS**.
 7. Mark it as the latest release and leave the pre-release option off for the stable release.
-8. Save the draft, review the tag, notes and two assets, then click **Publish release** yourself.
+8. Save the draft, review the tag, notes and three assets, then click **Publish release** yourself.
 
 These steps follow [GitHub's release instructions](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
 Do not attach the keystore or signing properties. A GitHub Actions artifact ZIP is not the
 production APK release asset; attach the signed `.apk` itself.
 
-Suggested release notes:
-
-> First independent Binder release, maintained by shashwat42.
->
-> - Blue-and-white goose-in-a-spiral-binder identity.
-> - Fully offline Android viewing for documents, books, spreadsheets, presentations,
->   images, audio/video, ZIP archives, STL models and text DXF drawings.
-> - Based on Gander, with its original attribution and third-party licenses preserved.
-> - Android 8.0 or later. Some formats require a recent Android System WebView.
->
-> Download Binder-1.0.0.apk below. SHA256SUMS contains its checksum.
-> Binder installs separately from Gander and Binder debug builds.
+Release notes are maintained in [the 1.0.0 notes](releases/1.0.0.md). Both platform
+artifacts belong to the same `v1.0.0` tag and verified source tree. If the reviewed PR
+is merged with a merge commit, compare its tree with the tested source before tagging.
+Never move or reuse an existing release tag. Device checks on the tag must pass before
+publication, and release-download checksums must be verified afterward.
 
 After publishing, download the release asset once and verify its checksum against the
 locally generated file. Future releases reuse this key, increment the internal version

@@ -2,6 +2,11 @@
 
 How Binder is put together, for anyone about to change it: the parts, how a file reaches the screen, the one channel between Kotlin and the viewer pages, the dependencies, and what guards each constraint. A change that moves a part updates this page in the same commit.
 
+The Firefox prototype adds a separate desktop workspace and build-time adapter around
+these same document renderers. Android routing, SAF, providers and permissions remain
+unchanged. See [browser extension architecture](BROWSER_EXTENSION.md) for its sandbox,
+local file boundary, packaging and tests.
+
 ## Shape
 
 One Android module in Kotlin, minSdk 26, target and compile SDK 36, R8 on with resource shrinking. It requests no permissions, has no network access and ships no native libraries. The release APK is about 5 MB, one build for every processor. There is no backend.

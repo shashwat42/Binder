@@ -1,6 +1,7 @@
 Binder 1.0.0 — first independent release.
 
-- Independent application identity, maintained by shashwat42.
-- Blue-and-white goose-in-a-spiral-binder branding.
-- Offline document, image, media, archive, model and drawing viewers inherited from Gander.
+- New diving-goose binder identity and always-dark neutral-grey appearance.
+- Independent application identity and private release signing, maintained by shashwat42.
+- Offline document, image, media, archive, model and drawing viewing.
+- Firefox local-file extension released alongside Android under the shared 1.0.0 milestone.
 - Original Gander and third-party attribution and licenses retained.

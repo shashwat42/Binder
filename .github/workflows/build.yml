@@ -47,6 +47,35 @@ jobs:
           path: tests/viewer/goldens/*.png
           retention-days: 7
 
+  extension:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install extension test tools
+        run: python -m pip install -r tests/extension/requirements.txt
+      - name: Local file boundary tests
+        run: node tests/extension/test-files.mjs
+      - name: Package and installed Firefox tests
+        # Selenium provisions this browser and its driver in an isolated profile.
+        env:
+          FIREFOX_VERSION: '162.0'
+        run: python -m unittest discover -s tests/extension -v
+      - name: Upload unsigned Firefox development package
+        uses: actions/upload-artifact@v7
+        with:
+          name: binder-firefox-extension
+          path: dist/binder-firefox-*.zip
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: binder-firefox-previews
+          path: dist/review/*.png
+          retention-days: 7
+
   build:
     runs-on: ubuntu-latest
     steps:
@@ -89,6 +118,15 @@ jobs:
       # ships, so checkReleasePermissions guards it too. Unsigned without a keystore.
       - name: Build release APK
         run: ./gradlew binderReleaseApk
+
+      - name: Checksum the unsigned release APK
+        run: shasum -a 256 app/build/outputs/binder/release/*.apk
+
+      - name: Upload unsigned release APK for private local signing
+        uses: actions/upload-artifact@v7
+        with:
+          name: binder-release-apk-unsigned
+          path: app/build/outputs/binder/release/*.apk
 
       # Printed into the log so a tester handed the artifact link can confirm the
       # file they unzipped is the one this run produced, rather than taking it on

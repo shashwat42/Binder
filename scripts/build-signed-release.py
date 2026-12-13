@@ -66,6 +66,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("signing_file", type=Path)
     parser.add_argument("--check", action="store_true", help="Validate the key without building or publishing")
+    parser.add_argument("--unsigned-apk", type=Path, help="Sign an unsigned release APK from the verified CI source instead of building locally")
+    parser.add_argument("--expected-sha256", help="Required SHA-256 of the downloaded CI APK when using --unsigned-apk")
     args = parser.parse_args()
     values = load_config(args.signing_file)
     env = os.environ.copy()
@@ -83,12 +85,36 @@ def main():
         return
     signer = android_tool("apksigner")
     aapt = android_tool("aapt2")
-    subprocess.run([str(ROOT / "gradlew"), "--no-daemon", "clean", ":app:binderReleaseApk"],
-                   cwd=ROOT, env=env, check=True)
     build = (ROOT / "app/build.gradle.kts").read_text()
     version = re.search(r'versionName\s*=\s*"([^"]+)"', build)[1]
     code = re.search(r"versionCode\s*=\s*(\d+)", build)[1]
     apk = ROOT / "app/build/outputs/binder/release" / f"Binder-{version}.apk"
+    if args.unsigned_apk:
+        source = args.unsigned_apk.expanduser().resolve()
+        if not source.is_file() or not args.expected_sha256 or not re.fullmatch(r"[a-fA-F0-9]{64}", args.expected_sha256):
+            raise SystemExit("Supply a CI unsigned APK and its verified --expected-sha256 digest.")
+        if hashlib.sha256(source.read_bytes()).hexdigest() != args.expected_sha256.lower():
+            raise SystemExit("Unsigned APK checksum does not match the downloaded CI artifact.")
+        incoming = subprocess.run([aapt, "dump", "badging", str(source)], capture_output=True, text=True, check=True)
+        identity = re.search(r"^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'", incoming.stdout)
+        permissions = subprocess.run([aapt, "dump", "permissions", str(source)], capture_output=True, text=True, check=True)
+        if not identity or identity.groups() != ("io.github.shashwat42.binder", code, version) or "application-debuggable" in incoming.stdout or "uses-permission" in permissions.stdout:
+            raise SystemExit("CI APK has unexpected identity, debug status or permissions; refusing to sign it.")
+        if subprocess.run([signer, "verify", str(source)], capture_output=True).returncode == 0:
+            raise SystemExit("The CI input is already signed; expected an unsigned release APK.")
+        apk.parent.mkdir(parents=True, exist_ok=True)
+        aligned = apk.parent / ".binder-aligned.apk"
+        try:
+            subprocess.run([android_tool("zipalign"), "-P", "16", "-f", "4", str(source), str(aligned)], check=True)
+            subprocess.run([signer, "sign", "--ks", values["BINDER_KEYSTORE_PATH"], "--ks-type", values["BINDER_KEYSTORE_TYPE"],
+                            "--ks-key-alias", "binder", "--ks-pass", "env:" + password_env,
+                            "--key-pass", "env:ORG_GRADLE_PROJECT_BINDER_KEY_PASSWORD", "--out", str(apk), str(aligned)],
+                           env=env, check=True)
+        finally:
+            aligned.unlink(missing_ok=True)
+    else:
+        subprocess.run([str(ROOT / "gradlew"), "--no-daemon", "clean", ":app:binderReleaseApk"],
+                       cwd=ROOT, env=env, check=True)
     if not apk.is_file():
         raise SystemExit("Expected signed APK is missing; do not distribute an unsigned APK.")
     result = subprocess.run([signer, "verify", "--verbose", "--print-certs", str(apk)],
