@@ -147,11 +147,11 @@ class PdfSimpleDeviceTest {
     /**
      * Binder's processes besides the one these tests run in, read from ps, since Android tells an
      * app only of those under its own uid. The WebView's renderer is named for the WebView's
-     * package, so it isn't among them.
+     * package, so it isn't among them. Wide output keeps long Binder process names intact.
      */
     private fun othersOfBinders(): List<Running> {
         val listing = ParcelFileDescriptor.AutoCloseInputStream(
-            instrumentation.uiAutomation.executeShellCommand("ps -A -o UID,NAME")
+            instrumentation.uiAutomation.executeShellCommand("ps -A -w -o UID,NAME")
         ).use { it.readBytes().decodeToString() }
         val prefix = instrumentation.targetContext.packageName + ":"
         return listing.lineSequence()
