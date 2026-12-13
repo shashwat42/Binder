@@ -1687,7 +1687,7 @@ def test_the_books_own_colours_give_way_on_a_dark_phone(viewer, page, scheme, da
     page.emulate_media(color_scheme=scheme)
     open_book(viewer, page)
     colour = style_of(page, "h1", "color")
-    assert (colour == "rgb(231, 226, 217)") is dark
+    assert (colour == "rgb(238, 238, 240)") is dark
     assert (colour == "rgb(120, 40, 20)") is not dark
     assert page.get_attribute("#book #mark", "src").startswith("blob:")
 
@@ -1705,7 +1705,7 @@ def test_ink_a_book_insists_on_still_gives_way_on_a_dark_phone(viewer, page, mad
         '<body><p class="calibre1">Black on white, and marked important.</p></body>',
     )])
     open_book(viewer, page, fixture=book)
-    assert style_of(page, "p", "color") == "rgb(231, 226, 217)"
+    assert style_of(page, "p", "color") == "rgb(238, 238, 240)"
     assert style_of(page, "p", "backgroundColor") == "rgba(0, 0, 0, 0)"
 
 
@@ -1736,7 +1736,7 @@ BLACK = (0, 0, 0, 255)
 OXBLOOD = (110, 20, 20, 255)
 CHALK = (235, 235, 235, 255)
 WHITE = (255, 255, 255, 255)
-PAGE_INK = "rgb(231, 226, 217)"
+PAGE_INK = "rgb(238, 238, 240)"
 
 
 def a_drawing(ink, ground=CLEAR):

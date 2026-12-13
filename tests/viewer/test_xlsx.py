@@ -377,7 +377,7 @@ def test_at_night_fills_turn_over_keeping_their_colour_and_text_stays_readable(v
     assert contrast(rgb(alert["ink"]), rgb(alert["fill"])) >= 4.5
 
     assert look("A2")["fill"] == NONE
-    assert rgb(look("A2")["ink"]) == (0xE7, 0xE2, 0xD9)
+    assert rgb(look("A2")["ink"]) == (0xEE, 0xEE, 0xF0)
 
 
 PALETTE = ["--vw-ground", "--vw-card", "--vw-ink", "--vw-accent", "--vw-accent-ink", "--vw-error-ink",
@@ -424,7 +424,7 @@ def test_a_dark_phone_shows_a_sheet_in_its_own_colours_until_night_mode_is_on(vi
     assert rgb(page.evaluate("() => getComputedStyle(document.body).backgroundColor")) == (255, 255, 255)
 
     page.evaluate("() => window.vwPageCommand('i1')")
-    assert rgb(look("A2")["ink"]) == (0xE7, 0xE2, 0xD9)
+    assert rgb(look("A2")["ink"]) == (0xEE, 0xEE, 0xF0)
     assert rgb(look("A3")["fill"]) != (255, 255, 0)
 
     page.evaluate("() => window.vwPageCommand('i0')")

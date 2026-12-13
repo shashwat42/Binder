@@ -8,17 +8,17 @@
  */
 :root {
   --epub-paper: #ffffff;
-  --epub-ink: #1E1B15;
-  --epub-quiet: #6B655A;
-  --epub-line: #E2DDD2;
+  --epub-ink: #222226;
+  --epub-quiet: #646469;
+  --epub-line: #D4D4D9;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --epub-paper: #17130A;
-    --epub-ink: #E7E2D9;
-    --epub-quiet: #A8A294;
-    --epub-line: #3A362D;
+    --epub-paper: #222226;
+    --epub-ink: #EEEEF0;
+    --epub-quiet: #BABAC0;
+    --epub-line: #444448;
   }
 }
 
@@ -50,7 +50,7 @@ body { font-family: sans-serif; }
 /* The ink a chapter inherits where the book names none of its own */
 #book {
   display: block;
-  color: #1E1B15;
+  color: #222226;
   color: var(--epub-ink);
 }
 
@@ -80,7 +80,7 @@ body { font-family: sans-serif; }
   font-size: 15px;
   font-size: calc(15px * var(--epub-own, 1));
   font-weight: 500;
-  color: #1565C0;
+  color: #57575C;
   color: var(--vw-accent);
 }
 

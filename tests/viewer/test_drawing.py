@@ -17,7 +17,7 @@ DONE = (
 )
 
 LIGHT_GROUND = (255, 255, 255)
-DARK_GROUND = (0x17, 0x13, 0x0A)
+DARK_GROUND = (0x22, 0x22, 0x26)
 
 
 def open_drawing(viewer, page, fixture, **params):

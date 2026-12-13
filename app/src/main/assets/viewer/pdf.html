@@ -20,11 +20,8 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="pdf-pages.css">
 <style>
-  /* The surround a page is read against. Warm, to match the rest of the app, and
-     matched on lightness rather than picked by eye: this is L* 29.0 where the Blue Grey
-     700 it replaces was 29.1, so a page sits against exactly as much contrast as it did
-     before and only the temperature has moved. */
-  body { background: #48443D; }
+  /* A neutral dark surround keeps white document pages distinct from app chrome. */
+  body { background: #222226; }
 
   /* Turns off Chromium's own double tap zoom, which fits the block under the finger to the
      screen and so took a page, one block as wide as the screen, in by a fifth. The app zooms a
@@ -146,13 +143,13 @@
    * The values are app.css's own night tokens, so a phone that is in dark mode sees
    * no change and the two routes agree.
    */
-  html.vw-night .vw-status { background: #2D2A23; color: #E7E2D9; }
+  html.vw-night .vw-status { background: #2E2E32; color: #EEEEF0; }
   html.vw-night .vw-status.vw-error { border-left-color: #F2B8B5; }
   html.vw-night .vw-error-title { color: #F2B8B5; }
-  html.vw-night .vw-elsewhere-btn { background: #A8CAFF; color: #003064; }
-  html.vw-night .vw-ask-input { background: #17130A; color: #E7E2D9; border-color: #6B6250; }
+  html.vw-night .vw-elsewhere-btn { background: #DEDEE2; color: #29292D; }
+  html.vw-night .vw-ask-input { background: #222226; color: #EEEEF0; border-color: #85858B; }
   html.vw-night .vw-ask-alert { color: #F2B8B5; }
-  html.vw-night .vw-ask-btn, html.vw-night .vw-simple-btn { background: #A8CAFF; color: #003064; }
+  html.vw-night .vw-ask-btn, html.vw-night .vw-simple-btn { background: #DEDEE2; color: #29292D; }
 
   /* Holds the filter and nothing else. Copied from how pdf.js hides the filters its
      own high-contrast mode builds, because that is the same engine resolving the same
@@ -488,10 +485,10 @@
     box-sizing: border-box;
     min-height: calc(48px * var(--vw-zoom));
     padding: 0 calc(10px * var(--vw-zoom));
-    border: calc(1px * var(--vw-zoom)) solid #CFC5B2;
+    border: calc(1px * var(--vw-zoom)) solid #505055;
     border-radius: calc(6px * var(--vw-zoom));
     background: #fff;
-    color: #1E1B15;
+    color: #222226;
   }
   .vw-ask-btn {
     flex: 0 0 auto;
@@ -502,7 +499,7 @@
     border: 0;
     border-radius: calc(6px * var(--vw-zoom));
     /* The brand accent, like every other primary action in the app. */
-    background: #1565C0;
+    background: #57575C;
     background: var(--vw-accent);
     color: #fff;
     color: var(--vw-accent-ink);
@@ -524,7 +521,7 @@
     border: 0;
     border-radius: 6px;
     border-radius: calc(6px * var(--vw-zoom));
-    background: #1565C0;
+    background: #57575C;
     background: var(--vw-accent);
     color: #fff;
     color: var(--vw-accent-ink);
@@ -541,7 +538,7 @@
      field stays white on a dark card and the retry line, in the light theme's red, all but vanishes
      on it: 1.6 to 1 against the card, measured on a Galaxy S24. */
   @media (prefers-color-scheme: dark) {
-    .vw-ask-input { background: #17130A; color: #E7E2D9; border-color: #6B6250; }
+    .vw-ask-input { background: #222226; color: #EEEEF0; border-color: #85858B; }
   }
 </style>
 </head>

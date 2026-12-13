@@ -7,9 +7,9 @@
          baseline theme, which is purple, so the FAB, the surfaces and every container
          role were a colour that appears nowhere else in this project. The names below
          are defined twice, in values/colors.xml and values-night/colors.xml, so this
-         list is written once and night mode follows on its own.
+         list is written once. Binder forces the dark appearance at startup.
 
-         windowBackground is here as well as colorBackground so the warm ground reaches
+         windowBackground is here as well as colorBackground so the neutral ground reaches
          behind the list rather than showing through as the platform default.
     -->
     <style name="Theme.Binder" parent="Theme.Material3.DayNight.NoActionBar">

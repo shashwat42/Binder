@@ -54,8 +54,8 @@ var VW_XL_PATTERN = {
 };
 
 /* The ground and ink of a sheet at night: --vw-ground and --vw-ink in app.css's night palette */
-var VW_SHEET_NIGHT_GROUND = "17130A";
-var VW_SHEET_NIGHT_INK = "E7E2D9";
+var VW_SHEET_NIGHT_GROUND = "222226";
+var VW_SHEET_NIGHT_INK = "EEEEF0";
 
 /*
  * At night a colour is turned over as a Word page's are, then laid between the night ground and

@@ -3,6 +3,7 @@ package io.github.shashwat42.binder
 import android.app.Application
 import android.os.Build
 import android.os.Process
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewOutcomeReceiver
 import androidx.webkit.WebViewStartUpConfig
@@ -24,6 +25,7 @@ class BinderApp : Application() {
         // PdfRenderService's isolated process starts here too. It never shows a WebView and
         // has no data directory to give one, so starting Chromium there would only cost memory.
         if (isIsolatedProcess()) return
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
         // A throwaway daemon thread rather than a pool: this runs once per process.
         val warmUpThread = Executor { r ->
             Thread(r, "webview-warmup").apply { isDaemon = true }.start()

@@ -11,7 +11,7 @@ import xml.etree.ElementTree as ET
 
 import cairo
 import gi
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 gi.require_version('Rsvg', '2.0')
 from gi.repository import Rsvg
@@ -22,6 +22,8 @@ DRAWABLE = ROOT / 'app/src/main/res/drawable'
 BITMAPS = ROOT / 'app/src/main/res/drawable-nodpi'
 PRESS = ROOT / 'docs/press/assets'
 BLUE = '#0861BD'
+GROUND = '#2E2E32'
+THEME_INK = '#E4E4E7'
 PALE = '#C8E2FF'
 RESAMPLE = Image.Resampling.LANCZOS
 
@@ -72,15 +74,53 @@ def bitmap_xml(resource):
 '''
 
 
+def artwork(master):
+    """Extract the foreground for masks, preserving the untouched approved master."""
+    if master.getchannel('A').getextrema()[0] == 0:
+        return master.copy()
+    rgb = master.convert('RGB')
+    difference = ImageChops.difference(rgb, Image.new('RGB', rgb.size, rgb.getpixel((0, 0))))
+    r, g, b = difference.split()
+    difference = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    flood = difference.point(lambda value: 255 if value <= 8 else 0)
+    ImageDraw.floodfill(flood, (0, 0), 128, thresh=0)
+    alpha = flood.point(lambda value: 0 if value == 128 else 255)
+    result = master.copy()
+    result.putalpha(alpha)
+    return result
+
+
+def center_binder(art):
+    """Center the front cover; leave extra room above it for the goose and motion marks."""
+    components = runpy.run_path(str(ROOT / 'scripts/trace-brand-reference.py'))['components']
+    pixels = art.load()
+    white = {(x, y) for y in range(art.height) for x in range(art.width)
+             if (lambda c: c[3] > 200 and min(c[:3]) > 230 and max(c[:3])-min(c[:3]) < 15)(pixels[x, y])}
+    cover = components(white, art.width, art.height, minimum=int(art.width * art.height * .08))
+    if not cover:
+        raise ValueError('Cannot locate the white binder cover for centered exports')
+    cx = (min(x for x,y in cover) + max(x for x,y in cover)) / 2
+    cy = (min(y for x,y in cover) + max(y for x,y in cover)) / 2
+    left, top, right, bottom = art.getbbox()
+    reach = max(cx-left, right-cx, cy-top, bottom-cy)
+    scale = min(1, art.width * .455 / reach)
+    resized = art.resize((round(art.width*scale), round(art.height*scale)), RESAMPLE)
+    result = Image.new('RGBA', art.size)
+    result.alpha_composite(resized, (round(art.width/2-cx*scale), round(art.height/2-cy*scale)))
+    return result
+
+
 def ink_mask(master):
-    """Retain blue outlines/details and the navy goose; white paper becomes negative space."""
+    """Retain colored details and a continuous silhouette; paper stays negative space."""
     pixels = master.load()
     mask = set()
     for y in range(master.height):
         for x in range(master.width):
             r, g, b, a = pixels[x, y]
-            pale_detail = .30 * master.width < x < .78 * master.width and y > .60 * master.height and b - r > 25 and b - g > 15
-            if a >= 160 and ((r < 110 and 45 < g < 170 and b > 130) or (r < 85 and g < 105 and b < 145) or pale_detail):
+            pale_detail = r < 180 and b - r > 25 and b - g > 15
+            goose_body = r < 210 and r-g > 8 and g-b > 5
+            motion = y < master.height * .28 and min(r,g,b) > 220
+            if a >= 160 and (goose_body or motion or (r < 110 and 45 < g < 170 and b > 130) or (r < 85 and g < 105 and b < 145) or pale_detail):
                 mask.add((x, y))
     # Discard isolated edge speckles without changing the approved color PNG.
     components = runpy.run_path(str(ROOT / 'scripts/trace-brand-reference.py'))['components']
@@ -88,7 +128,10 @@ def ink_mask(master):
     result = Image.new('L', master.size)
     for point in mask:
         result.putpixel(point, 255)
-    return result
+    # The new white cover has no printed outline: derive its perimeter from alpha.
+    alpha = master.getchannel('A').point(lambda a: 255 if a > 160 else 0)
+    edge = ImageChops.subtract(alpha, alpha.filter(ImageFilter.MinFilter(15)))
+    return ImageChops.lighter(result, edge).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.MinFilter(3))
 
 
 def main():
@@ -96,10 +139,11 @@ def main():
     master = Image.open(BRAND / 'binder-master.png').convert('RGBA')
     if master.width != master.height:
         raise ValueError('Approved source must have a square canvas; do not stretch artwork.')
+    master = center_binder(artwork(master))
     mask = ink_mask(master)
     mono = Image.new('RGBA', master.size, 'white')
     mono.putalpha(mask)
-    blue_ink = Image.new('RGBA', master.size, BLUE)
+    blue_ink = Image.new('RGBA', master.size, THEME_INK)
     blue_ink.putalpha(mask)
     blue_ink.save(BRAND / 'binder-monochrome.png')
 
@@ -119,14 +163,14 @@ def main():
                           ('ic_notification', 'binder_notification_ink')]:
         (DRAWABLE / (xml + '.xml')).write_text(bitmap_xml(resource))
 
-    primary = place(background(512, BLUE), master)
+    primary = place(background(512, GROUND), master)
     primary.save(BRAND / 'binder-icon.png')
-    launcher = place(background(512, '#FFFFFF', circle=True), master, .94)
+    launcher = place(background(512, GROUND, circle=True), master, .94)
     launcher.save(BRAND / 'binder-launcher.png')
-    themed = place(background(512, PALE), blue_ink)
+    themed = place(background(512, GROUND), blue_ink)
     themed.save(BRAND / 'binder-themed.png')
     for name, circle in [('circle', True), ('squircle', False)]:
-        place(background(512, BLUE, circle), master).save(BRAND / f'binder-android-{name}.png')
+        place(background(512, GROUND, circle), master).save(BRAND / f'binder-android-{name}.png')
     primary.save(ROOT / 'fastlane/metadata/android/en-US/images/icon.png')
     primary.save(PRESS / 'binder-icon-512.png')
     social = Image.new('RGBA', (1280, 640), '#F5F8FC')

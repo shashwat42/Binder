@@ -1,9 +1,8 @@
 name: Build
 
 on:
-  push:
-    branches: [main, development]
   pull_request:
+    branches: [main]
 
 # Reading the repo is all either job does, so a compromised step can't write to it
 permissions:

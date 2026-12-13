@@ -68,7 +68,7 @@ git push -u origin feature/binder-1.0.0
 ```
 
 Open a pull request from `feature/binder-1.0.0` to `main` on GitHub. Wait for both the
-Android build and viewer jobs to pass, then merge it and wait for `main` CI to pass.
+Android build and viewer jobs to pass, then merge it. Build CI runs on PRs targeting `main`, including updates to an open PR; branch pushes do not start a second run.
 No signing secrets need to be added to GitHub for this manual release process.
 
 ## 3. Configure the local build tools
