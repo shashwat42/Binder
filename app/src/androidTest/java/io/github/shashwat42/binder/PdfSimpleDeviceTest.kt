@@ -145,21 +145,31 @@ class PdfSimpleDeviceTest {
     private data class Running(val uid: Int, val name: String)
 
     /**
-     * Binder's processes besides the one these tests run in, read from ps, since Android tells an
-     * app only of those under its own uid. The WebView's renderer is named for the WebView's
-     * package, so it isn't among them.
+     * Activity Manager keeps the full logical name where older native process listings truncate
+     * long names. Cross-check its PID against the OS process list for the actual running UID,
+     * retaining both the exact service identity and the independent isolation check.
      */
     private fun othersOfBinders(): List<Running> {
-        val listing = ParcelFileDescriptor.AutoCloseInputStream(
-            instrumentation.uiAutomation.executeShellCommand("ps -A -o UID,NAME")
-        ).use { it.readBytes().decodeToString() }
+        val uids = shellOutput("ps -A -o PID,UID").lineSequence()
+            .map { it.trim().split(Regex("""\s+""")) }
+            .mapNotNull { fields ->
+                val pid = fields.getOrNull(0)?.toIntOrNull()
+                val uid = fields.getOrNull(1)?.toIntOrNull()
+                if (pid == null || uid == null) null else pid to uid
+            }.toMap()
         val prefix = instrumentation.targetContext.packageName + ":"
-        return listing.lineSequence()
-            .map { it.trim().split(Regex("""\s+"""), limit = 2) }
-            .filter { it.size == 2 && it[0].toIntOrNull() != null && it[1].startsWith(prefix) }
-            .map { Running(it[0].toInt(), it[1]) }
-            .toList()
+        return Regex("""ProcessRecord\{[^\s}]+\s+(\d+):([^/}]+)/[^}]+\}""")
+            .findAll(shellOutput("dumpsys activity processes"))
+            .mapNotNull { record ->
+                val uid = uids[record.groupValues[1].toInt()]
+                val name = record.groupValues[2]
+                if (uid == null || !name.startsWith(prefix)) null else Running(uid, name)
+            }.distinct().toList()
     }
+
+    private fun shellOutput(command: String): String = ParcelFileDescriptor.AutoCloseInputStream(
+        instrumentation.uiAutomation.executeShellCommand(command)
+    ).use { it.readBytes().decodeToString() }
 
     /** The name Android gives the process of the isolated renderer in [slot], as ps shows it. */
     private fun rendererProcess(slot: Int): String =

@@ -18,7 +18,8 @@ produces an installable build without any signing setup.
 
 ## Testing changes
 
-Two suites, lint and the Kotlin style check, all run by CI on every pull request:
+The Android, shared-viewer and Firefox suites, lint and Kotlin style checks run
+in CI on pull requests targeting `main`:
 
 ```sh
 ./gradlew testDebugUnitTest      # Kotlin: routing, ranges, the port protocol
@@ -27,7 +28,16 @@ Two suites, lint and the Kotlin style check, all run by CI on every pull request
 pip install -r tests/viewer/requirements.txt
 python -m playwright install --with-deps chromium
 pytest tests/viewer              # the viewer pages, in a real browser
+pip install -r tests/extension/requirements.txt
+node tests/extension/test-files.mjs
+python -m unittest discover -s tests/extension -v  # real installed Firefox add-on
 ```
+
+Firefox tests use a fresh temporary browser profile and the generated local package.
+See [browser development](docs/BROWSER_EXTENSION.md) for browser/driver setup and limits.
+Edit shared renderers under `app/src/main/assets/viewer/`; keep browser-specific file
+access and packaging in `extension/` and `scripts/build-extension.py`. Files in `dist/`
+are generated and must not be committed. Review both platforms when shared code changes.
 
 The viewer tests drive the shipped HTML unmodified, against a local server
 that mimics the Android side: same paths, same query parameters, same range

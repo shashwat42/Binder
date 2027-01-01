@@ -4,11 +4,18 @@ Binder is an independent fork of [Gander](https://github.com/mokshablr/gander).
 Binder's independent releases begin at 1.0.0. Older entries and the upstream
 unreleased section are retained as historical reference.
 
-## 1.0.0 (2026-12-12)
+## 1.0.0 (2026-12-13)
 
 - Establish Binder identity (`io.github.shashwat42.binder`), maintained by shashwat42.
-- Adapt the original goose into a blue-and-white spiral-binder icon.
-- Separate package names, signing configuration, links, and CI artifact names from upstream.
+- Introduce the approved diving-goose binder logo and always-dark neutral-grey appearance.
+- Preserve offline Android viewing, independent package/signing identity, original attribution and licenses.
+- Add the Firefox local-file workspace for PDF, Word, spreadsheets, PowerPoint, EPUB, Markdown and text.
+- Add drag-and-drop, session files, search, page controls, document night mode, zoom and saving originals.
+- Isolate browser document rendering, keep files local and request no host or account permissions.
+- Include reproducible Firefox packaging and installed-extension checks in PR CI; avoid duplicate branch-push builds.
+- Publish the signed Android APK and unsigned Firefox ZIP together under `v1.0.0`, with SHA-256 checksums.
+- Firefox ZIP uses temporary installation; Mozilla signing is deferred. ODP presentations, Google Drive,
+  persistent browser recents and automatic synchronization are outside this release.
 
 
 ## Upstream unreleased (historical reference)
